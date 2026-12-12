@@ -1,0 +1,9 @@
+mat-dialog-content { max-height: 76vh; }
+h3 { margin: 6px 0 12px; font-size: 14px; font-weight: 500; color: #0b4f5c; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+mat-form-field { width: 100%; margin-bottom: 10px; }
+mat-spinner { margin-right: 12px; }
+mat-slide-toggle { display: block; margin-bottom: 18px; }
+p.tenue { margin: 0 0 10px; }
+.error-api { margin: 12px 0 0; padding: 10px 14px; border-radius: 6px; background: #fde2e0; color: #a31b14; }
+@media (max-width: 600px) { .fila { grid-template-columns: 1fr; } }

@@ -1,0 +1,14 @@
+{
+  "name": "farmastock-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx api/server.ts"
+  },
+  "dependencies": {
+    "json-server": "0.17.4",
+    "tsx": "^4.20.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,11 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.buscador { flex: 1; min-width: 320px; }
+.progreso { height: 4px; }
+.sku, .acciones { white-space: nowrap; }
+.acciones { text-align: right; }

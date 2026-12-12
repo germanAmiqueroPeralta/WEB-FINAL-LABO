@@ -1,0 +1,106 @@
+<h2 mat-dialog-title>{{ titulo }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <mat-dialog-content>
+    <section formGroupName="identificacion">
+      <h3>Identificación</h3>
+      <div class="fila">
+        <mat-form-field appearance="outline">
+          <mat-label>SKU</mat-label>
+          <input matInput formControlName="sku" placeholder="MED-4821" autocomplete="off" />
+          @if (id.sku.pending) {
+            <mat-spinner matSuffix diameter="18" />
+          }
+          <mat-hint>{{ ayudaSku() }}</mat-hint>
+          <mat-error>{{ id.sku.getError('regla') }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Código de barras</mat-label>
+          <input matInput formControlName="codigoBarras" inputmode="numeric" autocomplete="off" />
+          <mat-error>{{ id.codigoBarras.getError('regla') }}</mat-error>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre del producto</mat-label>
+        <input matInput formControlName="nombre" autocomplete="off" />
+        <mat-hint align="end">{{ id.nombre.value.length }}/80</mat-hint>
+        <mat-error>{{ id.nombre.getError('regla') }}</mat-error>
+      </mat-form-field>
+
+      <div class="fila">
+        <mat-form-field appearance="outline">
+          <mat-label>Categoría</mat-label>
+          <mat-select formControlName="categoria">
+            @for (c of categorias; track c) {
+              <mat-option [value]="c">{{ c }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>{{ id.categoria.getError('regla') }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Proveedor</mat-label>
+          <mat-select formControlName="proveedorId">
+            @for (p of proveedores(); track p.id) {
+              <mat-option [value]="p.id">{{ p.nombre }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>{{ id.proveedorId.getError('regla') }}</mat-error>
+        </mat-form-field>
+      </div>
+    </section>
+
+    <section formGroupName="precios">
+      <h3>Precios y rentabilidad</h3>
+      <div class="fila">
+        <mat-form-field appearance="outline" floatLabel="always">
+          <mat-label>Costo de compra</mat-label>
+          <span matTextPrefix>S/&nbsp;</span>
+          <input matInput type="number" step="0.01" formControlName="costoCompra" />
+          <mat-error>{{ precios.controls.costoCompra.getError('regla') }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" floatLabel="always">
+          <mat-label>Precio de venta</mat-label>
+          <span matTextPrefix>S/&nbsp;</span>
+          <input matInput type="number" step="0.01" formControlName="precioVenta" [errorStateMatcher]="errorDeGrupo" />
+          <mat-error>
+            {{ precios.controls.precioVenta.getError('regla') ?? 'El precio de venta debe ser mayor al costo de compra' }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </section>
+
+    <section formGroupName="inventario">
+      <h3>Control de inventario</h3>
+      @if (producto) {
+        <p class="tenue">Stock actual: {{ producto.stockActual }} unidades. Se modifica registrando movimientos en el kardex.</p>
+      }
+      <mat-slide-toggle formControlName="esPerecedero">¿Es producto perecedero?</mat-slide-toggle>
+      <div class="fila">
+        <mat-form-field appearance="outline">
+          <mat-label>Stock mínimo</mat-label>
+          <input matInput type="number" step="1" formControlName="stockMinimo" />
+          <mat-error>{{ inv.stockMinimo.getError('regla') }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" floatLabel="always" hideRequiredMarker>
+          <mat-label>Fecha de vencimiento</mat-label>
+          <input matInput type="date" formControlName="fechaVencimiento" />
+          <mat-error>Indique la fecha: el producto es perecedero</mat-error>
+        </mat-form-field>
+      </div>
+    </section>
+
+    @if (errorApi()) {
+      <p class="error-api" role="alert">{{ errorApi() }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button matButton type="button" (click)="intentarCerrar()">Cancelar</button>
+    <button matButton="filled" type="submit" [disabled]="guardando() || form.pending">{{ textoBoton }}</button>
+  </mat-dialog-actions>
+</form>

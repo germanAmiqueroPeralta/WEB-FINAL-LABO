@@ -1,0 +1,12 @@
+**/node_modules
+dist
+.angular
+.git
+.github
+.vscode
+mobile
+coverage
+informe
+*.md
+*.docx
+*.pdf
